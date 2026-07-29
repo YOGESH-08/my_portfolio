@@ -88,7 +88,7 @@ export function Hero() {
                 </Link>
               </Button>
               <Button variant="ghost" size="icon" asChild>
-                <Link href="https://linkedin.com/in/yogesh-kumar-n" target="_blank">
+                <Link href="www.linkedin.com/in/yogesh-kumar-n-853084310" target="_blank">
                   <Linkedin className="h-5 w-5" />
                   <span className="sr-only">LinkedIn</span>
                 </Link>
