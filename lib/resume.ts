@@ -52,17 +52,30 @@ export const experience: { role: string; org: string; href?: string; period: str
 export const projects = [
   {
     id: "papers",
-    name: "Papers + PapersMCP",
-    period: "Dec 2025 – Present",
+    name: "Papers",
+    period: "CodeChef-VIT, open source. Dec 2025 – Present",
     points: [
-      "An automated pipeline that ==detects duplicate papers==, plus AWS Amplify deployment and a modal for reporting incorrect tags.",
-      "PapersMCP, a **Model Context Protocol server** in TypeScript, opens the exam database to AI clients over stdio. A token bucket limiter (==30 requests a minute==) and Zod validation guard against overload and injection.",
+      "VIT’s largest open-source question paper portal, ==used daily by thousands==. As Papers Manager I have ==27 merged pull requests==, manage the AWS Amplify deployment, and built the **duplicate-paper detection pipeline**.",
+      "Built the **tag-reporting system** end to end: API, database model and modal, so students can flag incorrect tags.",
+      "Added **rate limiting** to uploads, paper requests and subscriptions, **compression for uploaded papers**, and automatic syncing of upcoming exam slots.",
     ],
-    tech: "Next.js, Node.js, MongoDB, MCP SDK, AWS Amplify",
+    tech: "Next.js, TypeScript, MongoDB, Upstash Redis, AWS Amplify",
     links: [
       ["Live site", "https://papers.codechefvit.com"],
-      ["Papers code", "https://github.com/codeChefVIT/papers-codechef"],
+      ["Code", "https://github.com/codeChefVIT/papers-codechef"],
+      ["My pull requests", "https://github.com/codeChefVIT/papers-codechef/pulls?q=is%3Apr+is%3Amerged+author%3AYOGESH-08"],
     ],
+  },
+  {
+    id: "mcp",
+    name: "PapersMCP",
+    period: "Dec 2025 – Present",
+    points: [
+      "A **Model Context Protocol server** in TypeScript that opens the Papers exam database to AI clients over stdio.",
+      "A token bucket limiter (==30 requests a minute==) and **Zod validation** guard the database against overload and injection.",
+    ],
+    tech: "Node.js, TypeScript, MCP SDK, MongoDB, Zod",
+    links: [],
   },
   {
     id: "cookoff",

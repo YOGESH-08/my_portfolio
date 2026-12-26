@@ -18,6 +18,13 @@ function Picture({ id }: { id: string }) {
         ))}
       </div>
     )
+  if (id === "mcp")
+    return (
+      // The token bucket: 30 tokens, spent by requests and refilled over time.
+      <div className="bucket" aria-hidden="true">
+        {Array.from({ length: 30 }, (_, i) => <i key={i} style={{ animationDelay: `${i * 0.09}s` }} />)}
+      </div>
+    )
   if (id === "cookoff")
     return (
       <svg viewBox="0 0 480 300" className="pipeline" aria-hidden="true">
