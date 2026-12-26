@@ -1,6 +1,7 @@
 "use client"
 
 import { useRef } from "react"
+import Image from "next/image"
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion"
 import { Tilt } from "@/components/Tilt"
 import { Rich } from "@/components/Rich"
@@ -17,6 +18,17 @@ function Picture({ id }: { id: string }) {
           <div key={i} className="sheet"><i /><i /><i /><i /><i /></div>
         ))}
       </div>
+    )
+  if (id === "jilla")
+    return (
+      <Image
+        className="shot"
+        src="/fixmyjilla.jpg"
+        alt="FixMyJilla home page: “Broken street? Put it on the map.” beside a pothole photo the AI has marked as a pothole"
+        width={1400}
+        height={875}
+        sizes="(max-width: 800px) 85vw, 42vw"
+      />
     )
   if (id === "mcp")
     return (
@@ -70,7 +82,7 @@ function Card({ project, index, progress }: { project: (typeof projects)[number]
           <h3>{project.name}</h3>
           <p className="period">{project.period}</p>
           {project.points.map((point) => <p key={point}><Rich text={point} /></p>)}
-          <ul className="tags">{project.tech.split(", ").map((t) => <li key={t}>{t}</li>)}</ul>
+          <ul className="tags">{project.tech.split(/, (?![^(]*\))/).map((t) => <li key={t}>{t}</li>)}</ul>
           {project.links.length > 0 && (
             <div className="actions">
               {project.links.map(([name, href]) => (

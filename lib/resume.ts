@@ -78,6 +78,18 @@ export const projects = [
     links: [],
   },
   {
+    id: "jilla",
+    name: "FixMyJilla",
+    period: "AI-assisted civic issue reporting. Rebuilt from a first-year team project, shown with demo data.",
+    points: [
+      "Reporting a pothole takes ==one photo==. AI suggests the category, **finds nearby duplicates** by location and image similarity, and the city works to a public deadline. Location data is removed and detected faces are blurred before photos go public.",
+      "My first model scored 0.89 F1 but had only learned that pothole photos were grey. I **rebuilt the testing on unseen photo sources**. There it is ==right at least 99.7% of the time when it answers==, and it answers 23–92% of the time, depending on the source.",
+      "Handles ==1,108 requests a second== with three API replicas on one laptop, with 60 automated tests.",
+    ],
+    tech: "React, TypeScript, Node.js, PostgreSQL (PostGIS, pgvector), Redis, Python, FastAPI, CLIP, ONNX, Docker",
+    links: [["Code", "https://github.com/YOGESH-08/ProbMap_C2C/tree/revamp/v2"]],
+  },
+  {
     id: "cookoff",
     name: "Cookoff Backend",
     period: "Sep 2026",

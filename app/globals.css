@@ -116,10 +116,12 @@
   .tags li { background: var(--tag); padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 1rem; font-weight: 600; line-height: 1.5; }
   .card .tags { margin-top: 1.25rem; }
   .card .tags li { background: rgb(15 33 26 / 0.12); }
-  .card.papers .tags li, .card.mcp .tags li { background: rgb(255 255 255 / 0.14); }
+  .card.papers .tags li, .card.mcp .tags li, .card.jilla .tags li { background: rgb(255 255 255 / 0.14); }
   .card strong { color: inherit; }
   .card.mcp strong { color: var(--shirt); }
   .card.mcp mark { background: var(--shirt); color: #16241d; }
+  .card.jilla strong { color: #ff8dbb; }
+  .card.jilla mark { background: #ffc72c; color: #1c2023; }
   .card.papers strong { color: var(--leaf); }
   .card mark { background: #0f211a; color: #e8f1ec; }
   .card.papers mark { background: var(--leaf); color: #16241d; }
@@ -134,6 +136,7 @@
   }
   .card.papers { background: var(--palm); color: #e8f1ec; }
   .card.mcp { background: #17405f; color: #e9f2f8; }
+  .card.jilla { background: #23282b; color: #f1f0ea; }
   .card.cookoff { background: var(--shirt); }
   .card.ecg { background: var(--leaf); }
   .card h3 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); letter-spacing: -0.03em; line-height: 1.08; }
@@ -155,6 +158,9 @@
   .sheet:nth-child(2) { --i: 1; z-index: 3; background: var(--shirt); animation: match 5s ease-in-out infinite; }
   .sheet:nth-child(3) { --i: 2; z-index: 2; }
   .sheet:nth-child(4) { --i: 3; z-index: 1; }
+
+  .shot { width: 100%; height: auto; border-radius: 0.875rem; box-shadow: 0 24px 50px rgb(0 0 0 / 0.45); transform: perspective(1100px) rotateY(-12deg) rotateX(4deg); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .shot:hover { transform: perspective(1100px); }
 
   .bucket {
     display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.9rem; width: min(100%, 22rem); margin-inline: auto; padding: 1.5rem;
@@ -214,11 +220,13 @@
     .card { font-size: 1rem; line-height: 1.55; padding-block: 1.75rem; min-height: 30.5rem; }
     .card h3 { font-size: 2rem; }
     .card-text > p { margin-top: 0.75rem; }
+    .card.jilla { padding-block: 1.5rem; }
     .card .tags li { font-size: 0.9375rem; padding-block: 0.15rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .tilt, .card { transform: none !important; opacity: 1 !important; }
+    .shot { transform: none; transition: none; }
     .rise > span, .sheet, .bucket i, svg.ecg path { animation: none !important; }
     .pipeline circle { display: none; }
   }
