@@ -3,6 +3,7 @@
 import { useRef } from "react"
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion"
 import { Tilt } from "@/components/Tilt"
+import { Rich } from "@/components/Rich"
 import { projects } from "@/lib/resume"
 
 const BEAT = "h42l7-7 7 7h12l5 9 9-62 10 78 7-25h14l10-13 11 13h26"
@@ -61,8 +62,8 @@ function Card({ project, index, progress }: { project: (typeof projects)[number]
         <div className="card-text">
           <h3>{project.name}</h3>
           <p className="period">{project.period}</p>
-          {project.points.map((point) => <p key={point}>{point}</p>)}
-          <p className="tech">{project.tech}</p>
+          {project.points.map((point) => <p key={point}><Rich text={point} /></p>)}
+          <ul className="tags">{project.tech.split(", ").map((t) => <li key={t}>{t}</li>)}</ul>
           {project.links.length > 0 && (
             <div className="actions">
               {project.links.map(([name, href]) => (

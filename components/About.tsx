@@ -3,12 +3,12 @@ import { Tilt } from "@/components/Tilt"
 export function About() {
   return (
     <section id="about" className="wrap about">
-      <Tilt>
+      <Tilt className="about-panel">
         <p className="statement">
-          I study Information Technology at VIT, Vellore, lead web development at CodeChef-VIT, and like the part of software where a lot happens at once and nothing gets lost.
+          I study Information Technology at VIT, Vellore, and <em>lead web development at CodeChef-VIT</em>. My focus is <em>concurrent backend systems</em> that stay reliable under load.
         </p>
         <p className="study">
-          B.Tech in Information Technology, 2024 to 2028. CGPA 9.13 out of 10.
+          B.Tech in Information Technology, 2024 to 2028. <mark>CGPA 9.13 out of 10</mark>
         </p>
       </Tilt>
     </section>

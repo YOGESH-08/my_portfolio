@@ -131,7 +131,7 @@ void main() {
 }`
 
 const THEMES = {
-  light: { bg: "#e4ebe9", a: "#6fa8d6", b: "#4f927a", strength: 0.9 },
+  light: { bg: "#dbe6e4", a: "#6fa8d6", b: "#4f927a", strength: 0.9 },
   dark: { bg: "#08120e", a: "#7faed3", b: "#2c6f52", strength: 0.7 },
 }
 
@@ -159,6 +159,7 @@ export function Smoke() {
     el.appendChild(renderer.domElement)
 
     const root = document.documentElement
+    const initial = root.classList.contains("dark") ? THEMES.dark : THEMES.light
     const scene = new THREE.Scene()
     const camera = new THREE.Camera()
     const geometry = new THREE.BufferGeometry()
@@ -182,8 +183,8 @@ export function Smoke() {
       project: material(PROJECT, { uPrs: u(), uVel: u(), uTexel: texel }),
       final: material(FINAL, {
         uDye: u(), uVel: u(), uPhoto: u(), uDyeTexel: u(new THREE.Vector2()), uRect: u(new THREE.Vector4()),
-        uTilt: u(new THREE.Vector2()), uAspect: u(1), uTime: u(0), uDissolve: u(1), uStrength: u(0), uHasPhoto: u(0),
-        uBg: u(rgb(THEMES.light.bg)), uSmokeA: u(rgb(THEMES.light.a)), uSmokeB: u(rgb(THEMES.light.b)),
+        uTilt: u(new THREE.Vector2()), uAspect: u(1), uTime: u(0), uDissolve: u(1), uStrength: u(initial.strength), uHasPhoto: u(0),
+        uBg: u(rgb(initial.bg)), uSmokeA: u(rgb(initial.a)), uSmokeB: u(rgb(initial.b)),
       }),
     }
 
@@ -264,13 +265,13 @@ export function Smoke() {
       frame = requestAnimationFrame(tick)
       const raw = (now - last) / 1000
       last = now
-      const dt = Math.min(raw, 1 / 40)
+      const dt = Math.min(raw, 1 / 20)
       const time = (now - start) / 1000
 
       // Drop resolution once if the device cannot keep up.
       if (time > 2 && ratio > 0.75) {
-        slow = raw > 1 / 36 && raw < 0.2 ? slow + 1 : Math.max(0, slow - 1)
-        if (slow > 45) { ratio = 0.75; slow = 0; width = 0; resize() }
+        slow = raw > 1 / 36 && raw < 1 ? slow + 1 : Math.max(0, slow - 1)
+        if (slow > 25) { ratio = 0.75; slow = 0; width = 0; resize() }
       }
 
       const scroll = window.scrollY
@@ -332,7 +333,7 @@ export function Smoke() {
 
       const f = mats.final.uniforms
       const theme = root.classList.contains("dark") ? THEMES.dark : THEMES.light
-      const ease = 1 - Math.exp(-dt * 5)
+      const ease = 1 - Math.exp(-raw * 8) // real time, so slow devices switch just as fast
       f.uBg.value.lerp(rgb(theme.bg), ease)
       f.uSmokeA.value.lerp(rgb(theme.a), ease)
       f.uSmokeB.value.lerp(rgb(theme.b), ease)

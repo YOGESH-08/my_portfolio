@@ -8,7 +8,7 @@ export function Skills() {
       <dl className="skills">
         {skills.map(([group, items]) => (
           <Tilt key={group}>
-            <div><dt>{group}</dt><dd>{items}</dd></div>
+            <div><dt>{group}</dt><dd><ul className="tags">{items.split(/, (?![^(]*\))/).map((s) => <li key={s}>{s}</li>)}</ul></dd></div>
           </Tilt>
         ))}
       </dl>

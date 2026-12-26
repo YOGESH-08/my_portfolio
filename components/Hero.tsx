@@ -13,7 +13,7 @@ export function Hero() {
           <span className="rise"><span>Kumar N</span></span>
         </h1>
         <p className="lede">
-          Full-stack developer and backend engineer. I build queue-driven services in Go, and the interfaces in front of them.
+          <strong>Full-stack developer and backend engineer.</strong> I build <mark>queue-driven services in Go</mark>, and the interfaces in front of them.
         </p>
         <div className="actions">
           <a className="button" href="/resume.pdf" target="_blank">Résumé</a>

@@ -12,9 +12,9 @@ export const experience: { role: string; org: string; href?: string; period: str
     period: "Mar 2026 – Jul 2026",
     place: "Remote",
     points: [
-      "Engineered a queue-driven AI evaluation microservice in Go (Echo) for an exam platform. It runs OCR, segmentation and LLM grading at about 100 sheets a minute per worker, using AWS SQS and concurrent goroutines.",
-      "Built a multi-provider LLM routing layer for Gemini, OpenAI and OpenRouter, with prompt caching, token-cost optimization and real-time cost tracking in PostgreSQL on AWS RDS.",
-      "Owned the coding exam microservice end to end across the UI, Go backend and Judge0. Reached 90%+ unit test coverage and maintained on-premise and AWS SaaS codebases with 80+ authorization flags.",
+      "Engineered a queue-driven **AI evaluation microservice in Go** (Echo) for an exam platform. It runs OCR, segmentation and LLM grading at ==about 100 sheets a minute per worker==, using **AWS SQS** and concurrent goroutines.",
+      "Built a **multi-provider LLM routing layer** for Gemini, OpenAI and OpenRouter, with prompt caching, token-cost optimization and real-time cost tracking in PostgreSQL on AWS RDS.",
+      "Owned the **coding exam microservice** end to end across the UI, Go backend and Judge0. Reached ==90%+ unit test coverage== and maintained on-premise and AWS SaaS codebases with ==80+ authorization flags==.",
     ],
   },
   {
@@ -25,8 +25,8 @@ export const experience: { role: string; org: string; href?: string; period: str
     place: "VIT, Vellore",
     points: [
       "Mentor Junior Core members on projects, and help plan and run club events.",
-      "Papers Manager for the Papers Platform, VIT’s largest open-source previous-year question paper portal, used daily by thousands.",
-      "Technical and Organising Committee member for Devsoc’26. Contributed the portal UI, backend routes, middleware and admin controllers in Go/Echo and Next.js, supporting hundreds of concurrent participants.",
+      "**Papers Manager** for the Papers Platform, VIT’s largest open-source previous-year question paper portal, ==used daily by thousands==.",
+      "Technical and Organising Committee member for **Devsoc’26**. Contributed the portal UI, backend routes, middleware and admin controllers in **Go/Echo and Next.js**, supporting ==hundreds of concurrent participants==.",
     ],
   },
   {
@@ -34,7 +34,7 @@ export const experience: { role: string; org: string; href?: string; period: str
     org: "Vellore Institute of Technology",
     period: "Sep 2026 – Present",
     place: "Vellore, India",
-    points: ["Supporting event management and technical work, including web development, for Yantra 2027."],
+    points: ["Supporting event management and technical work, including web development, for **Yantra 2027**."],
   },
   {
     role: "Frontend Intern",
@@ -42,9 +42,9 @@ export const experience: { role: string; org: string; href?: string; period: str
     period: "Jun 2025 – Sep 2025",
     place: "Remote",
     points: [
-      "Built and owned the admin panel of a full-stack e-commerce platform using React, Node.js, Express, TypeScript and MongoDB.",
-      "Owned the agent dashboard and integrated Socket.IO for live chat and real-time presence tracking.",
-      "Implemented Razorpay payments with signature verification, automated refunds and inventory sync.",
+      "Built and owned the admin panel of a full-stack e-commerce platform using **React, Node.js, Express, TypeScript and MongoDB**.",
+      "Owned the agent dashboard and integrated **Socket.IO** for live chat and real-time presence tracking.",
+      "Implemented **Razorpay payments** with signature verification, automated refunds and inventory sync.",
     ],
   },
 ]
@@ -55,8 +55,8 @@ export const projects = [
     name: "Papers + PapersMCP",
     period: "Dec 2025 – Present",
     points: [
-      "An automated pipeline that detects duplicate papers, plus AWS Amplify deployment and a modal for reporting incorrect tags.",
-      "PapersMCP, a Model Context Protocol server in TypeScript, opens the exam database to AI clients over stdio. A token bucket limiter (30 requests a minute) and Zod validation guard against overload and injection.",
+      "An automated pipeline that ==detects duplicate papers==, plus AWS Amplify deployment and a modal for reporting incorrect tags.",
+      "PapersMCP, a **Model Context Protocol server** in TypeScript, opens the exam database to AI clients over stdio. A token bucket limiter (==30 requests a minute==) and Zod validation guard against overload and injection.",
     ],
     tech: "Next.js, Node.js, MongoDB, MCP SDK, AWS Amplify",
     links: [
@@ -69,8 +69,8 @@ export const projects = [
     name: "Cookoff Backend",
     period: "Sep 2026",
     points: [
-      "An asynchronous code-judging pipeline. The Echo API batches testcases to Judge0, and Asynq/Redis workers process callbacks and finalize verdicts and scores transactionally. It scaled to 3 workers during the live contest.",
-      "Deployed on Azure VMs behind Nginx and Cloudflare with GitHub Actions CI/CD, using SQLC and Goose for typed queries and migrations.",
+      "An **asynchronous code-judging pipeline**. The Echo API batches testcases to Judge0, and Asynq/Redis workers process callbacks and finalize verdicts and scores transactionally. It ==scaled to 3 workers== during the live contest.",
+      "Deployed on **Azure VMs** behind Nginx and Cloudflare with GitHub Actions CI/CD, using SQLC and Goose for typed queries and migrations.",
     ],
     tech: "Go, Echo, PostgreSQL, Redis, Asynq, Judge0, Docker, Azure",
     links: [["Code", "https://github.com/CodeChefVIT/cookoff-11.0-be"]],
@@ -80,8 +80,8 @@ export const projects = [
     name: "LEAP-ECG",
     period: "Oct 2026 – Present",
     points: [
-      "A federated learning pipeline, in development, that classifies ECGs with 1D-CNN and GRU models across simulated hospitals.",
-      "Implementing patient-level DP-SGD, privacy accounting and membership inference attacks to weigh privacy leakage against model utility, with an adaptive controller to manage each hospital’s privacy budget.",
+      "A **federated learning pipeline**, in development, that classifies ECGs with 1D-CNN and GRU models across simulated hospitals.",
+      "Implementing ==patient-level DP-SGD==, privacy accounting and membership inference attacks to weigh privacy leakage against model utility, with an adaptive controller to manage each hospital’s privacy budget.",
     ],
     tech: "Python, PyTorch, Federated Learning, Differential Privacy",
     links: [],
