@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const mona = Mona_Sans({
+  variable: "--font-mona",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
   title: "Yogesh Kumar N | Full-Stack Developer",
-  description: "Portfolio of Yogesh Kumar N, Full-Stack Developer. Pre-Final Year B.Tech in IT at Vellore Institute of Technology. Experienced in building AI-powered exams platform, RBAC pipelines, real-time multiplayer systems, and microservices.",
+  description:
+    "Yogesh Kumar N builds queue-driven backends in Go and full-stack web apps. B.Tech IT student at VIT Vellore and Web Dev Lead at CodeChef-VIT.",
 };
 
 export default function RootLayout({
@@ -26,13 +23,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${mona.variable} antialiased`}
       >
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
           enableSystem
-          disableTransitionOnChange
         >
           {children}
         </ThemeProvider>

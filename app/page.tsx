@@ -1,21 +1,29 @@
-import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
-import { About } from "@/components/About";
-import { Skills } from "@/components/Skills";
-import { Experience } from "@/components/Experience";
-import { Projects } from "@/components/Projects";
-import { Contact } from "@/components/Contact";
+import { About } from "@/components/About"
+import { Contact } from "@/components/Contact"
+import { Experience } from "@/components/Experience"
+import { Hero } from "@/components/Hero"
+import { Navbar } from "@/components/Navbar"
+import { Projects } from "@/components/Projects"
+import { Skills } from "@/components/Skills"
+import { Smoke } from "@/components/Smoke"
+import { SmoothScroll } from "@/components/SmoothScroll"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background bg-grid-pattern relative selection:bg-primary/20">
+    <>
+      <SmoothScroll />
+      <Smoke />
       <Navbar />
-      <Hero />
-      <About />
-      <Experience />
-      <Skills />
-      <Projects />
+      <div className="page">
+      <main>
+        <Hero />
+        <About />
+        <Experience />
+        <Projects />
+        <Skills />
+      </main>
       <Contact />
-    </main>
-  );
+      </div>
+    </>
+  )
 }
